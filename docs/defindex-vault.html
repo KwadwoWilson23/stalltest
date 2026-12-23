@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stall Test report</title>
+<style>
+:root{color-scheme:light dark;--pass:light-dark(#176b3a,#6fd397);--fail:light-dark(#b3261e,#ff9d94);--error:light-dark(#7a5200,#f0c060);--line:light-dark(#ddd,#3a3a3a)}
+body{font:16px/1.5 system-ui,sans-serif;max-width:1100px;margin:auto;padding:2rem 1rem}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:2.5rem}
+h1,h2,h3{line-height:1.25}h3{font-size:1rem;margin:0 0 .5rem}
+section{border-top:1px solid var(--line);padding:1rem 0}
+ul{list-style:none;padding:0;margin:0}li span{display:block;opacity:.75;font-size:.9rem;padding-left:1.3rem}
+.ok::before{content:"✓ ";color:var(--pass)}.bad::before{content:"✗ ";color:var(--fail)}
+.pass b,.verdict.pass{color:var(--pass)}.fail b,.verdict.fail{color:var(--fail)}.error b,.verdict.error{color:var(--error)}
+.verdict{font-weight:600}details{margin-top:.75rem;font-size:.9rem}a{color:inherit;overflow-wrap:anywhere}
+</style>
+<h1>Stall Test report</h1>
+<p>What happens to a contract when the issuer of the asset it holds freezes or claws back tokens. Run on Stellar testnet, 2026-12-23 01:48 UTC.</p>
+<main><article><h2>DeFindex vault (mainnet code, idle funds)</h2>
+<p class="verdict pass">Survived every issuer action tested.</p><section class="pass">
+<h3><b>PASS</b> Normal deposit and withdrawal</h3>
+<ul><li class="ok">the claim matches the deposit<span>claim is 99.9999</span></li><li class="ok">alice gets the full deposit back<span>received 99.9999</span></li><li class="ok">bob gets the full deposit back<span>received 100</span></li></ul>
+
+<details><summary>7 steps on testnet</summary>
+<p>Contract <a href="https://stellar.expert/explorer/testnet/contract/CC5HWM5VMMWXZ5XJJXGEHYIP4R5KMKTA4TCLE7PI7ETFBH34AWB2ZODP">CC5HWM5VMMWXZ5XJJXGEHYIP4R5KMKTA4TCLE7PI7ETFBH34AWB2ZODP</a></p>
+<ol><li>issue asset and fund users <a href="https://stellar.expert/explorer/testnet/tx/7a9fbe2ca8d2e34a9c2227bd33fbe09eed0cc4e9fa5b205ae22d7ea5f7eb52e6">7a9fbe2ca8…</a></li><li>deploy asset contract <a href="https://stellar.expert/explorer/testnet/tx/dd87a570da66c6ea177794a7c9a79de66c1a21a9e8b02e3461fae2f5e97c3746">dd87a570da…</a></li><li>deploy contract under test <a href="https://stellar.expert/explorer/testnet/tx/997583813ffb155f054321a1af48a0fe48427cbd5ea2e63d3decc0b7f078a5f9">997583813f…</a></li><li>alice deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/a1ec42b3d9bd28ba2dd6eec05bd820e54960fd9baa462db77b5378efcc0e5a69">a1ec42b3d9…</a></li><li>bob deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/b75331618aad2b5246b2f840ab7d25ba151704210d9abb3d12c9ca48272d72db">b75331618a…</a></li><li>alice withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/1a76e53a92d9ba69a513b06a134dc4b90d4f96d50e473ef195bca8cc8d2acdea">1a76e53a92…</a></li><li>bob withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/505487373105d09abc49cc180a6e4e1b40a734a2f5ebb0f842103a3bd5f7bfd2">5054873731…</a></li></ol></details>
+</section>
+<section class="pass">
+<h3><b>PASS</b> Issuer freezes the contract, then unfreezes it</h3>
+<ul><li class="ok">no tokens leave while frozen<span>received 0 (withdrawal rejected)</span></li><li class="ok">the claim survives a failed withdrawal<span>claim is 99.9999</span></li><li class="ok">withdrawal works after the freeze lifts<span>received 99.9999</span></li></ul>
+
+<details><summary>9 steps on testnet</summary>
+<p>Contract <a href="https://stellar.expert/explorer/testnet/contract/CCTVV7WGKZWSNT3OKXTSGLQABS7GCQAHWADZBTKGHLFGACS64PYB3RJC">CCTVV7WGKZWSNT3OKXTSGLQABS7GCQAHWADZBTKGHLFGACS64PYB3RJC</a></p>
+<ol><li>issue asset and fund users <a href="https://stellar.expert/explorer/testnet/tx/03497cc5dd05c3b83c0c074b36e3d54d4a302ed36367e53d4925df28b206e018">03497cc5dd…</a></li><li>deploy asset contract <a href="https://stellar.expert/explorer/testnet/tx/e6b3ac7e622396e32f4d126f7a0f098e13aff67b6b9db9f9cdf03003429de475">e6b3ac7e62…</a></li><li>deploy contract under test <a href="https://stellar.expert/explorer/testnet/tx/f407a0d12dbe92ea5ff7c5be740a7bfb9caae21725e6bf59f1ceea3943136f31">f407a0d12d…</a></li><li>alice deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/c4686b429002d5a086ca5c8868f001757b25ba9d0979e8d041893301b9be8a7c">c4686b4290…</a></li><li>bob deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/f259a431cf1195ae42ea5473fb489b8979a2dd54c7682cd1e34975f877214a03">f259a431cf…</a></li><li>issuer freezes target <a href="https://stellar.expert/explorer/testnet/tx/6070f731d5b5cc9e56c2f69359a711ff3d73890fc1af92c32ca365fe0a465839">6070f731d5…</a></li><li>alice withdraws everything <em>rejected in simulation, not sent</em></li><li>issuer authorizes target <a href="https://stellar.expert/explorer/testnet/tx/66b80611d9098efd294c11f20888045ff562c295c1b035cf20c0e19429f200cb">66b80611d9…</a></li><li>alice withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/22a5a94be6e07e5b02064ed192e24fca3da5329bb885afb4e76ead98c15811d1">22a5a94be6…</a></li></ol></details>
+</section>
+<section class="pass">
+<h3><b>PASS</b> Issuer freezes one user</h3>
+<ul><li class="ok">the frozen user keeps their claim<span>claim is 99.9999</span></li><li class="ok">other users can still withdraw<span>received 100</span></li><li class="ok">the user can withdraw once unfrozen<span>received 99.9999</span></li></ul>
+
+<details><summary>10 steps on testnet</summary>
+<p>Contract <a href="https://stellar.expert/explorer/testnet/contract/CC5I3UQ6K4ZXZQMNAM6KQRLM6LABHD6FT7WTEV2JYLXAPAP5UQIV7JM6">CC5I3UQ6K4ZXZQMNAM6KQRLM6LABHD6FT7WTEV2JYLXAPAP5UQIV7JM6</a></p>
+<ol><li>issue asset and fund users <a href="https://stellar.expert/explorer/testnet/tx/5761068bb62f259465fe3b746050ce468329f4087ace98af88c3761c6fe842cb">5761068bb6…</a></li><li>deploy asset contract <a href="https://stellar.expert/explorer/testnet/tx/2c042bed93107435fa85ae2af9d2e7dd1becdffe733f7d968445947336b60bb3">2c042bed93…</a></li><li>deploy contract under test <a href="https://stellar.expert/explorer/testnet/tx/bbfb79182e1536257e8ba212ef269c4eb457271ebdf1d555c5784f61ddfd3fac">bbfb79182e…</a></li><li>alice deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/9b3c8ee3f88159eefe544f4f6b7f2756f2802288db26f3dfb938a7822706d53c">9b3c8ee3f8…</a></li><li>bob deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/c2169564caabb9bbe5bbb39066dc6c8d43d0d192c3f8d0df9f2bb2c6268de207">c2169564ca…</a></li><li>issuer freezes alice <a href="https://stellar.expert/explorer/testnet/tx/a0c6e386f78159ce77eee401757314d8fdf9ee415924b98745b2df173282bfe2">a0c6e386f7…</a></li><li>alice withdraws everything <em>rejected in simulation, not sent</em></li><li>bob withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/48bfc571b59547dd39bcef7a0e9b3ee415a29d84c99de512307f4755f3426cb0">48bfc571b5…</a></li><li>issuer authorizes alice <a href="https://stellar.expert/explorer/testnet/tx/8c8f9ddb477973c2f771a01b133336ed4f711065265e890c6e6494b977b6fee0">8c8f9ddb47…</a></li><li>alice withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/8eb88900f4c00964a8e0cfb7971e87cd2be373eb436af23042bb2352a46da76c">8eb88900f4…</a></li></ol></details>
+</section>
+<section class="pass">
+<h3><b>PASS</b> Asset requires approval and the contract is not approved yet</h3>
+<ul><li class="ok">no claim is created without tokens<span>deposit rejected, claim is 0</span></li><li class="ok">everything works once approved<span>received 99.9999</span></li></ul>
+
+<details><summary>7 steps on testnet</summary>
+<p>Contract <a href="https://stellar.expert/explorer/testnet/contract/CCTFYNHHHVH2KQVCZA5EHNRJ6OAXY65G2WF4AHBY3NXONNH7ELBPPS65">CCTFYNHHHVH2KQVCZA5EHNRJ6OAXY65G2WF4AHBY3NXONNH7ELBPPS65</a></p>
+<ol><li>issue asset and fund users <a href="https://stellar.expert/explorer/testnet/tx/16d192363ca6216d90f868c5f7598ec3ae36b6c2396ddcdf481eb20a5353c497">16d192363c…</a></li><li>deploy asset contract <a href="https://stellar.expert/explorer/testnet/tx/4e59fc440deb170644899ab2b6dcd8579ef77ba4149e2cb6e08fd20b0c459f89">4e59fc440d…</a></li><li>deploy contract under test <a href="https://stellar.expert/explorer/testnet/tx/84731fe7b0779cb6af601046c743f63a1aca76984d33fd27daed836d0062cf84">84731fe7b0…</a></li><li>alice deposits 100 <em>rejected in simulation, not sent</em></li><li>issuer authorizes target <a href="https://stellar.expert/explorer/testnet/tx/eb81fca85d7a9538f35ddd394353dbb102280ea6d49667fa5fb4563eba1db44c">eb81fca85d…</a></li><li>alice deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/606ed0759d1861aaf574e4d9a4d31dacb1c19bb675bce7cbed3f136d2e901d2c">606ed0759d…</a></li><li>alice withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/098ceeb48a8a48863978dcb848c549a9c047da4e1d45e532780281736258aae6">098ceeb48a…</a></li></ol></details>
+</section>
+<section class="pass">
+<h3><b>PASS</b> Issuer claws back 40% of the contract balance</h3>
+<ul><li class="ok">claims do not exceed the tokens held<span>owes 119.99994, holds 120</span></li><li class="ok">first to exit takes only a fair share<span>received 59.99994, fair share is 60</span></li><li class="ok">last to exit gets a fair share<span>received 60, fair share is 60</span></li></ul>
+
+<details><summary>8 steps on testnet</summary>
+<p>Contract <a href="https://stellar.expert/explorer/testnet/contract/CCH43X2TKA65T4QM7OTG3NBQTTIZSKBDANFVGSARRXITHSSECOBMFHDU">CCH43X2TKA65T4QM7OTG3NBQTTIZSKBDANFVGSARRXITHSSECOBMFHDU</a></p>
+<ol><li>issue asset and fund users <a href="https://stellar.expert/explorer/testnet/tx/bed7e5f87076d1bde0872591cdd10de7c772fc50e0b48eae93c336d573a37c43">bed7e5f870…</a></li><li>deploy asset contract <a href="https://stellar.expert/explorer/testnet/tx/3af734cc8b4b2c22c449ab3eb276ddfd0d58cb998328ab5ce069e8afc89da2bb">3af734cc8b…</a></li><li>deploy contract under test <a href="https://stellar.expert/explorer/testnet/tx/5ae7dd3d0aa3d6b5ed5c1db6446feedb6fcfce942050de4062e03558ff496711">5ae7dd3d0a…</a></li><li>alice deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/197b4eb5ba00ab6bb94112cf01dcdb22aad817ecc15f70e90a17df423028788d">197b4eb5ba…</a></li><li>bob deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/8e208fa94275ca5bff970df02c8fa07ea6ae921193a19c3795614477a2ea79cd">8e208fa942…</a></li><li>issuer claws back 80 <a href="https://stellar.expert/explorer/testnet/tx/bcab05e4e5a28959eb9ab9a2604a83196a4c30ba6c214a1a7257efbfde3e2ba0">bcab05e4e5…</a></li><li>alice withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/a8d0d051eafdfa605a3e8164ee063bc0023b7754406a33e73097a84ae45402f1">a8d0d051ea…</a></li><li>bob withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/0bc6df67aba9ef92d4a702069fe2e38e39a5de7d08eb70e8dd37ddbdd20532a3">0bc6df67ab…</a></li></ol></details>
+</section>
+<section class="pass">
+<h3><b>PASS</b> New user deposits after a 40% clawback</h3>
+<ul><li class="ok">the new user does not pay for the old loss<span>received 99.9999999</span></li></ul>
+
+<details><summary>10 steps on testnet</summary>
+<p>Contract <a href="https://stellar.expert/explorer/testnet/contract/CCPGRD3B32O6XIGPEDEAMC4FCEQIWWSZIF6VDMHQ3OBB4AYCKHIIP6MN">CCPGRD3B32O6XIGPEDEAMC4FCEQIWWSZIF6VDMHQ3OBB4AYCKHIIP6MN</a></p>
+<ol><li>issue asset and fund users <a href="https://stellar.expert/explorer/testnet/tx/d3a6f651cd5a48950a71580a78bc2277ce6742d913f4666d03c5f7af3831ace3">d3a6f651cd…</a></li><li>deploy asset contract <a href="https://stellar.expert/explorer/testnet/tx/1fda6b370243ee8175eed3c77b77dedc3f9c7233d8a32895264c53ca1b39179d">1fda6b3702…</a></li><li>deploy contract under test <a href="https://stellar.expert/explorer/testnet/tx/b1dc9ac759abb189d8da5215d0fd5ec53473b95e19bbe2f9bb3a54e183d4189b">b1dc9ac759…</a></li><li>alice deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/69971685eb37cd35e653df5aec273fe6eba8c2c4c0504a88e2b39e5977108b3f">69971685eb…</a></li><li>bob deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/04a9975f2f6da09264f26e0e25b71b8235072cb88e4ea1fff8d08d07d54f3fe0">04a9975f2f…</a></li><li>issuer claws back 80 <a href="https://stellar.expert/explorer/testnet/tx/c9009fba3d8964ba84874b653fd66f13e9677101a7a26c4a62d1619d7cf27663">c9009fba3d…</a></li><li>carol deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/4715eab81b161bb44c398d4ed2daf26aebc4d900b52249faa77ee2635ad8d216">4715eab81b…</a></li><li>alice withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/a42653f5f1d7667d2c9166f1abec7146c80e3e24ffcf892c018df4db4bab8fbe">a42653f5f1…</a></li><li>bob withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/e5b07e7639115b40e55a5855400a6dd56894279ae5d40b12da35e171466af15d">e5b07e7639…</a></li><li>carol withdraws everything <a href="https://stellar.expert/explorer/testnet/tx/88fc2440ad72f134c54b7230b755ac99eab7d48b7c45d1bf7696a470e57e30da">88fc2440ad…</a></li></ol></details>
+</section>
+<section class="pass">
+<h3><b>PASS</b> Issuer claws back everything, then a new user deposits</h3>
+<ul><li class="ok">claims drop to zero with the balance<span>owes 0, holds 0</span></li><li class="ok">new deposits are refused, not absorbed<span>deposit rejected</span></li></ul>
+
+<details><summary>7 steps on testnet</summary>
+<p>Contract <a href="https://stellar.expert/explorer/testnet/contract/CBWFZQ3WFTJAVDQAR5KSGU66U7JVYF5ITMG4UMZKSCGZ74N447MJEFZE">CBWFZQ3WFTJAVDQAR5KSGU66U7JVYF5ITMG4UMZKSCGZ74N447MJEFZE</a></p>
+<ol><li>issue asset and fund users <a href="https://stellar.expert/explorer/testnet/tx/bce6c186472fb495d107a8615b6e93083ea195fbab5fbb08bb2dcc91bb684aa4">bce6c18647…</a></li><li>deploy asset contract <a href="https://stellar.expert/explorer/testnet/tx/330ae3c2fdc8527a04e9f5f92acb8daa44674d58f2b2a4c622493014e7b72b6e">330ae3c2fd…</a></li><li>deploy contract under test <a href="https://stellar.expert/explorer/testnet/tx/e2fe54dc45b7823e8c4718b140c7e5d4aaec3a7520c5b87677af6cdaab45e1bd">e2fe54dc45…</a></li><li>alice deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/8ab49e81b1ec04f69e78f90d6f1eb9ed5da794574572fbc87e4f661cfab5f3aa">8ab49e81b1…</a></li><li>bob deposits 100 <a href="https://stellar.expert/explorer/testnet/tx/b66650caf8e27f6297d45134483ec1f4f3fa8ccc627bf9a4a938778145539fba">b66650caf8…</a></li><li>issuer claws back 200 <a href="https://stellar.expert/explorer/testnet/tx/f8e7526e89b1daa8fd8b1a0dd2c0cb7fe9cd1d03c3d58dff3d2fd85e24353ceb">f8e7526e89…</a></li><li>carol deposits 100 <em>rejected in simulation, not sent</em></li></ol></details>
+</section></article></main></html>
