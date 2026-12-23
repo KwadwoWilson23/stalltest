@@ -1,0 +1,9 @@
+{
+  "name": "resilient-vault",
+  "wasm": "./resilient_vault.wasm",
+  "constructorArgs": { "token": "$token" },
+  "deposit": { "fn": "deposit", "args": { "from": "$user", "amount": "$amount" } },
+  "withdraw": { "fn": "withdraw", "args": { "from": "$user", "shares": "$amount" } },
+  "claim": { "fn": "claim_of", "args": { "user": "$user" } },
+  "position": { "fn": "shares_of", "args": { "user": "$user" } }
+}
