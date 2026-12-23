@@ -1,0 +1,15 @@
+{
+  "name": "OpenZeppelin fungible-vault example",
+  "wasm": "./openzeppelin_vault.wasm",
+  "constructorArgs": { "name": "Vault", "symbol": "VLT", "asset": "$token", "decimals_offset": 3 },
+  "deposit": {
+    "fn": "deposit",
+    "args": { "assets": "$amount", "receiver": "$user", "from": "$user", "operator": "$user" }
+  },
+  "withdraw": {
+    "fn": "redeem",
+    "args": { "shares": "$amount", "receiver": "$user", "owner": "$user", "operator": "$user" }
+  },
+  "claim": { "fn": "convert_to_assets", "args": { "shares": "$position" } },
+  "position": { "fn": "balance", "args": { "account": "$user" } }
+}
