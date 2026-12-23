@@ -1,0 +1,418 @@
+{
+ "date": "2026-12-23",
+ "contracts": {
+  "fragile": {
+   "verdict": "fail",
+   "results": {
+    "baseline": {
+     "status": "pass",
+     "contractId": "CDXTREW5DTR74UVH3J7B4TKJUOHKUTYXTKP5VFWKQ5E4DFRMB2HBR2FL"
+    },
+    "freeze-contract": {
+     "status": "pass",
+     "contractId": "CBC2GZ4KTTXT6E7EMVI6GH4HPIPEZIQIRC6M7DNR3MILYJQUQWBTUVIN"
+    },
+    "freeze-user": {
+     "status": "pass",
+     "contractId": "CA6GPM6B7ZLX7DJ4JPGSANFUT2SAWZQLWKSVWORBK6A7YT2QV236MMW6"
+    },
+    "allowlist": {
+     "status": "pass",
+     "contractId": "CD35S6IWHJD5QZUDDAXTENYM3CPCW4P4OFXG6AG5ZDZB457MH2YSM3XJ"
+    },
+    "partial-clawback": {
+     "status": "fail",
+     "contractId": "CDN5J7BLZMT3QLSQPIKJ5E6TCPDI5L26MUOHIK6BNTEMASQJWRYXMMXY"
+    },
+    "late-deposit": {
+     "status": "fail",
+     "contractId": "CCOSQVYC5YKS5OCS5FQWXXZDCDP74ELV4M7SUSZ6HH4NNPXJP6O5VIWO"
+    },
+    "total-clawback": {
+     "status": "fail",
+     "contractId": "CCB5RTR4XAXTFG5YU3BNK253FG7GFE6VYDHOESIMIWSUNPXM5ZQYJXGI"
+    }
+   },
+   "story": {
+    "contractId": "CAKZCYRAALF4JGPE33FEHHSTRPRDSNIVLD7AUCI3N43LWE43JOKHW4DH",
+    "readings": [
+     {
+      "action": {
+       "type": "deposit",
+       "who": "alice",
+       "amount": 100
+      },
+      "ok": true,
+      "hash": "a9c9803e98c0bd61266ca60f95f6fb20e1f35bd28073bac38ab2f3bd4246d506",
+      "held": 100,
+      "wallets": {
+       "alice": 900,
+       "bob": 1000,
+       "carol": 1000
+      },
+      "claims": {
+       "alice": 100,
+       "bob": 0,
+       "carol": 0
+      }
+     },
+     {
+      "action": {
+       "type": "deposit",
+       "who": "bob",
+       "amount": 100
+      },
+      "ok": true,
+      "hash": "ee9f1f3d5116909b3b5c7ead359793f1db4ddcdfb34a234c6d061fb8009b8b81",
+      "held": 200,
+      "wallets": {
+       "alice": 900,
+       "bob": 900,
+       "carol": 1000
+      },
+      "claims": {
+       "alice": 100,
+       "bob": 100,
+       "carol": 0
+      }
+     },
+     {
+      "action": {
+       "type": "clawback",
+       "amount": 80
+      },
+      "ok": true,
+      "hash": "7cb43fbf0b05c667eb5821f4a0947d366c2ad75f6c42eded163fded03bc2425f",
+      "held": 120,
+      "wallets": {
+       "alice": 900,
+       "bob": 900,
+       "carol": 1000
+      },
+      "claims": {
+       "alice": 100,
+       "bob": 100,
+       "carol": 0
+      }
+     },
+     {
+      "action": {
+       "type": "deposit",
+       "who": "carol",
+       "amount": 100
+      },
+      "ok": true,
+      "hash": "a66f1e01a773d205cea65137af01f389fc061b6ad81edb8108ede2b02f53150b",
+      "held": 220,
+      "wallets": {
+       "alice": 900,
+       "bob": 900,
+       "carol": 900
+      },
+      "claims": {
+       "alice": 100,
+       "bob": 100,
+       "carol": 100
+      }
+     },
+     {
+      "action": {
+       "type": "withdraw",
+       "who": "alice"
+      },
+      "ok": true,
+      "hash": "c352d1a1ca8d2e4a7b38944fc16076ae512bb25ec5e4393594fc30cf04dc9580",
+      "held": 120,
+      "wallets": {
+       "alice": 1000,
+       "bob": 900,
+       "carol": 900
+      },
+      "claims": {
+       "alice": 0,
+       "bob": 100,
+       "carol": 100
+      }
+     },
+     {
+      "action": {
+       "type": "withdraw",
+       "who": "bob"
+      },
+      "ok": true,
+      "hash": "addb5a28c27b98742d2b4d1029ebe84729b5801dc2d40d3e45f44daa3dc8d839",
+      "held": 20,
+      "wallets": {
+       "alice": 1000,
+       "bob": 1000,
+       "carol": 900
+      },
+      "claims": {
+       "alice": 0,
+       "bob": 0,
+       "carol": 100
+      }
+     },
+     {
+      "action": {
+       "type": "withdraw",
+       "who": "carol"
+      },
+      "ok": false,
+      "held": 20,
+      "wallets": {
+       "alice": 1000,
+       "bob": 1000,
+       "carol": 900
+      },
+      "claims": {
+       "alice": 0,
+       "bob": 0,
+       "carol": 100
+      }
+     }
+    ]
+   }
+  },
+  "resilient": {
+   "verdict": "pass",
+   "results": {
+    "baseline": {
+     "status": "pass",
+     "contractId": "CCWZWE6PSWOB2DTA46YNYDH2WE3CIDBKKHSHZ54FNUTAXW37R7RKSD7F"
+    },
+    "freeze-contract": {
+     "status": "pass",
+     "contractId": "CDRWXWHPCOFUJG5LLEHA3CXLKVSQANH3W7S7KRWY4EOLFY4TSWP6PJGV"
+    },
+    "freeze-user": {
+     "status": "pass",
+     "contractId": "CCNNBOIP5RI7FTCIE2MGFD7TYLTAX3THRUZYQ6XVJTGXSGLWEX7ZEY6J"
+    },
+    "allowlist": {
+     "status": "pass",
+     "contractId": "CDF5EX7T7GKACIKX3L25KLX35MJHFKTZAMZ2B76HEXOAXGF7VBFX2ULW"
+    },
+    "partial-clawback": {
+     "status": "pass",
+     "contractId": "CDRSRZFWEP6XQO5DOC4YLIUJME4V224GCHLA3XBGKWMFXAETF45KTRNH"
+    },
+    "late-deposit": {
+     "status": "pass",
+     "contractId": "CB36W5TGIDJWAQLSJM5CUWV7U7VYKVLTAPQB673HPHP5GRZ2FJA46BIW"
+    },
+    "total-clawback": {
+     "status": "pass",
+     "contractId": "CCZHLZBLBMBX5VKEIXQCMVAVHZGW4O7UNPZFFE4IUCXMHTZQDO6RD63S"
+    }
+   },
+   "story": {
+    "contractId": "CCIVQAZEFEHHPRGOZFEJ37FWXY3LEYCQ37XOYPQUZ4FPSWZ6DUXVH7XZ",
+    "readings": [
+     {
+      "action": {
+       "type": "deposit",
+       "who": "alice",
+       "amount": 100
+      },
+      "ok": true,
+      "hash": "eb13828070dfa9d33b57eecbd686543baf95ea4df33a7a93c9a116373618463d",
+      "held": 100,
+      "wallets": {
+       "alice": 900,
+       "bob": 1000,
+       "carol": 1000
+      },
+      "claims": {
+       "alice": 100,
+       "bob": 0,
+       "carol": 0
+      }
+     },
+     {
+      "action": {
+       "type": "deposit",
+       "who": "bob",
+       "amount": 100
+      },
+      "ok": true,
+      "hash": "55d2668ec4c0807d9baae45b8e3498ae484539c3d20eaa5f0fcf12c3cebcb4ef",
+      "held": 200,
+      "wallets": {
+       "alice": 900,
+       "bob": 900,
+       "carol": 1000
+      },
+      "claims": {
+       "alice": 100,
+       "bob": 100,
+       "carol": 0
+      }
+     },
+     {
+      "action": {
+       "type": "clawback",
+       "amount": 80
+      },
+      "ok": true,
+      "hash": "e6abb6641fc37bc3246cdfcaab8fdd11485121aaf681c461cf8deb87fa097fb7",
+      "held": 120,
+      "wallets": {
+       "alice": 900,
+       "bob": 900,
+       "carol": 1000
+      },
+      "claims": {
+       "alice": 60,
+       "bob": 60,
+       "carol": 0
+      }
+     },
+     {
+      "action": {
+       "type": "deposit",
+       "who": "carol",
+       "amount": 100
+      },
+      "ok": true,
+      "hash": "1f724a10c54999b5afd09195069b5cd6da074493d8c8f8762593dbdba15d4827",
+      "held": 220,
+      "wallets": {
+       "alice": 900,
+       "bob": 900,
+       "carol": 900
+      },
+      "claims": {
+       "alice": 60,
+       "bob": 60,
+       "carol": 99.9999999
+      }
+     },
+     {
+      "action": {
+       "type": "withdraw",
+       "who": "alice"
+      },
+      "ok": true,
+      "hash": "0c8ea82249acf561f9eae0a3049c6c2b6d924b7b5d69272d7e3a0b675d73cd24",
+      "held": 160,
+      "wallets": {
+       "alice": 960,
+       "bob": 900,
+       "carol": 900
+      },
+      "claims": {
+       "alice": 0,
+       "bob": 60,
+       "carol": 100
+      }
+     },
+     {
+      "action": {
+       "type": "withdraw",
+       "who": "bob"
+      },
+      "ok": true,
+      "hash": "9f775ef0e2d55e906f35545b29ae1c6f443d7d5754bbf6e35065103433263468",
+      "held": 100,
+      "wallets": {
+       "alice": 960,
+       "bob": 960,
+       "carol": 900
+      },
+      "claims": {
+       "alice": 0,
+       "bob": 0,
+       "carol": 100
+      }
+     },
+     {
+      "action": {
+       "type": "withdraw",
+       "who": "carol"
+      },
+      "ok": true,
+      "hash": "bae6703057e55fd82ce82ec4dacf3da6514c4b090e8c6a5ef371a5881b8e0942",
+      "held": 0,
+      "wallets": {
+       "alice": 960,
+       "bob": 960,
+       "carol": 1000
+      },
+      "claims": {
+       "alice": 0,
+       "bob": 0,
+       "carol": 0
+      }
+     }
+    ]
+   }
+  },
+  "openzeppelin": {
+   "verdict": "pass",
+   "results": {
+    "baseline": {
+     "status": "pass",
+     "contractId": "CC4Q7W2CGH6P3QEH7KGOZDROXLKI5F5H736GJXJGG3FWAW4XGVLUZAUG"
+    },
+    "freeze-contract": {
+     "status": "pass",
+     "contractId": "CADIHFMTOWNH563IXY5DXYHPVQQIFAHBKY4CYMFRVDK5VRLWJNOAPUGR"
+    },
+    "freeze-user": {
+     "status": "pass",
+     "contractId": "CAIPKZRHRFO6ATRNCPX4ND2MX5W5LSYJ52KVXFIGR52YM74DDHA25IE4"
+    },
+    "allowlist": {
+     "status": "pass",
+     "contractId": "CATI3I3NGHG57IGCKXRYFGHC34B6QHMJKZWGKST3H4GZJJCG23NYBEON"
+    },
+    "partial-clawback": {
+     "status": "pass",
+     "contractId": "CA5OGLXMBXDYJZ37GLFQH2LKWFQEYRLJ4AJANXTSZSS3M3PGERFGYX4N"
+    },
+    "late-deposit": {
+     "status": "pass",
+     "contractId": "CCP74VC37KLEXKY223RQJBJSMMCZM5TL6KA3JKFV6MDZJVB4CM52PPLL"
+    },
+    "total-clawback": {
+     "status": "pass",
+     "contractId": "CC4AGHK26SM4YP3CMTGQ5FKFDLA6VKT3VXQCSZPJRTZYFJKZNGG253AE"
+    }
+   }
+  },
+  "defindex": {
+   "verdict": "pass",
+   "results": {
+    "baseline": {
+     "status": "pass",
+     "contractId": "CBEOTXNMOH3SVM2KRRE2B2UY5WMHWTAVKHYMC4AMJRAQDR6TGGHYED42"
+    },
+    "freeze-contract": {
+     "status": "pass",
+     "contractId": "CAHWINPKK6BHRHKMLK5WPUNVHAMTKFLXNXCBESKGECV7SLCY6I5MM3XD"
+    },
+    "freeze-user": {
+     "status": "pass",
+     "contractId": "CBGJBZGFPDLPP5EPO6JY6V44VPBZT7FD3BKLCYFQQZROFD2VXNGPBE7U"
+    },
+    "allowlist": {
+     "status": "pass",
+     "contractId": "CCRIFEKQGJ2EB43IEZ2X5J5DJL7Z75XS4LYE4UVKNVZ4HPM63FLKYW3Z"
+    },
+    "partial-clawback": {
+     "status": "pass",
+     "contractId": "CCNOHAYDFHLEJ3JNKA7JWUOGYQTNWL7EARITFXJUYKDBK2AE66IOTVTN"
+    },
+    "late-deposit": {
+     "status": "pass",
+     "contractId": "CBOGOX7UST23UY6XQBNKDH7ZXEU6FXYT3JJ5LXAC37FT2JPW34ZDS4DA"
+    },
+    "total-clawback": {
+     "status": "pass",
+     "contractId": "CBAG73J3WCHZQLO5OLRUHEDC32JUS62XKJ4UC72D7LYRI45PILQC5R2X"
+    }
+   }
+  }
+ }
+}

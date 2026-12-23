@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stall Test: does your Stellar vault survive a clawback?</title>
+<meta name="description" content="Stall Test plays a hostile asset issuer on Stellar testnet and checks whether your contract's users can still get their fair share out.">
+<meta property="og:title" content="Stall Test">
+<meta property="og:description" content="Carol deposits 100. One of these vaults pays her back nothing.">
+<meta name="theme-color" content="#bcdcf3">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>Stall Test</a>
+  <nav>
+    <a href="#bench">Test a contract</a>
+    <a href="#results">Results</a>
+    <a href="https://github.com/KwadwoWilson23/stalltest">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="pitch">
+      <h1><span class="carol">Carol</span> puts in 100. One of these vaults pays her back nothing.</h1>
+      <p>On Stellar, the company behind a token can take it back, even out of a smart contract. Stall Test does that to your contract on testnet, before an issuer does it for real.</p>
+    </div>
+
+    <div class="rig" id="rig">
+      <figure class="vault" id="fragile"><figcaption><b>Fragile vault</b> remembers what you deposited</figcaption></figure>
+      <figure class="vault" id="resilient"><figcaption><b>Resilient vault</b> remembers your share</figcaption></figure>
+      <div class="controls">
+        <p id="caption" aria-live="polite"></p>
+        <div class="buttons">
+          <button class="push" id="next"></button>
+          <button class="plain" id="live">Run this live on testnet</button>
+        </div>
+        <p class="source" id="source"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bench" id="bench">
+    <header>
+      <h2>Test a contract from this page</h2>
+      <p>Pick one and press run. Your browser creates throwaway accounts, deploys the contract to Stellar testnet and acts as the issuer in seven scenarios at once. No wallet, and nothing to install.</p>
+    </header>
+    <form id="bench-form">
+      <fieldset class="picker">
+        <legend>Contract</legend>
+        <div class="options">
+        <label><input type="radio" name="contract" value="fragile" checked><span><b>Fragile vault</b>Our sample with the bug</span></label>
+        <label><input type="radio" name="contract" value="resilient"><span><b>Resilient vault</b>Our sample with the fix</span></label>
+        <label><input type="radio" name="contract" value="openzeppelin"><span><b>OpenZeppelin</b>Their vault example</span></label>
+        <label><input type="radio" name="contract" value="defindex"><span><b>DeFindex</b>Code live on mainnet</span></label>
+        <label><input type="radio" name="contract" value="own"><span><b>Your own</b>A .wasm file or mainnet ID</span></label>
+        </div>
+      </fieldset>
+      <div class="own" id="own" hidden>
+        <label for="config">How to call it</label>
+        <p>Replace the function names with yours. Set <code>wasm</code> to <code>mainnet:&lt;contract ID&gt;</code>, or leave it and choose a file.</p>
+        <textarea id="config" spellcheck="false" rows="12"></textarea>
+        <label class="file">Contract file <input type="file" id="wasm" accept=".wasm"></label>
+      </div>
+      <div class="go">
+        <button class="push" id="run">Run seven scenarios</button>
+        <p id="status" role="status">Takes about two minutes.</p>
+      </div>
+    </form>
+    <ol class="runs" id="runs"></ol>
+  </section>
+
+  <section class="results" id="results">
+    <header>
+      <h2>Four vaults, seven ways to hurt them</h2>
+      <p id="recorded"></p>
+    </header>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results table"><table id="matrix"></table></div>
+    <p class="note">DeFindex was tested with idle funds only, not money placed in strategies. Passing is not an audit.</p>
+  </section>
+
+  <section class="ci">
+    <div>
+      <h2>Then put it in your CI</h2>
+      <p>The same engine runs from the command line. It exits with 0 if the contract survived, 1 if it broke, and 2 if the run proved nothing.</p>
+      <p>It fits contracts that hold one asset and have a deposit, a withdrawal and a readable claim.</p>
+      <p><a href="https://github.com/KwadwoWilson23/stalltest#test-your-own-contract">Read how to write a config</a></p>
+    </div>
+    <pre tabindex="0"><code>git clone https://github.com/KwadwoWilson23/stalltest
+cd stalltest
+npm ci
+
+<i># both sample vaults</i>
+npm run demo
+
+<i># your contract</i>
+node src/cli.js my-vault.json --html report.html</code></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Stall Test is open source under the MIT licence.</p>
+  <p>Built for Stellar Hacks: Full Orbit.</p>
+</footer>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <g fill="none" stroke="#0f1b2d" stroke-width="2.5"><ellipse cx="16" cy="8" rx="12" ry="4.5" stroke-dasharray="4.2 3.4"/></g>
+    <path d="M4 16v7c0 2.6 5.4 4.8 12 4.8S28 25.6 28 23v-7z" fill="#0f1b2d"/><ellipse cx="16" cy="16" rx="12" ry="4.8" fill="#ff5647"/>
+  </symbol>
+</svg>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
