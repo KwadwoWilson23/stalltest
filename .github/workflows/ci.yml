@@ -14,6 +14,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm test
+      - run: npm ci && npm run build
+        working-directory: web
   contracts:
     runs-on: ubuntu-latest
     steps:
