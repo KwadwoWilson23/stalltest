@@ -1,0 +1,5 @@
+node_modules/
+target/
+/demo-report.html
+.DS_Store
+test_snapshots/
