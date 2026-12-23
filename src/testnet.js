@@ -1,11 +1,11 @@
 import * as sdk from '@stellar/stellar-sdk';
 import { fill, usesPosition } from './config.js';
 import { HUNDRED, TARGET, fmt } from './scenarios.js';
-import { loadWasm, wasmHash } from './wasm.js';
+import { wasmHash } from './wasm.js';
 
 const { Asset, Keypair, Networks, Operation, TransactionBuilder, contract, rpc } = sdk;
 
-const RPC_URL = process.env.STALL_RPC_URL ?? 'https://soroban-testnet.stellar.org';
+const RPC_URL = globalThis.process?.env?.STALL_RPC_URL ?? 'https://soroban-testnet.stellar.org';
 const PASSPHRASE = Networks.TESTNET;
 const FEE = '1000000';
 const USERS = ['alice', 'bob', 'carol'];
@@ -16,9 +16,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
  * Upload the contract once and return a factory of isolated testnet worlds.
  * Every key is generated here, used for one run and never stored.
  */
-export async function testnet(config) {
+export async function testnet(config, wasm) {
   const server = new rpc.Server(RPC_URL);
-  const wasm = await loadWasm(config.wasm);
   const uploader = Keypair.random();
   await server.fundAddress(uploader.publicKey());
   await submit(server, [uploader], [Operation.uploadContractWasm({ wasm })], { soroban: true });
@@ -51,8 +50,9 @@ class TestnetWorld {
   #ledger = 0;
   #clients = new Map();
 
-  static async create(server, config, codeHash, { authRequired = false }) {
+  static async create(server, config, codeHash, { authRequired = false, onStep = () => {} }) {
     const w = new TestnetWorld();
+    w.onStep = onStep;
     w.server = server;
     w.config = config;
     w.keys = Object.fromEntries(['issuer', ...USERS].map((n) => [n, Keypair.random()]));
@@ -186,7 +186,7 @@ class TestnetWorld {
   async #send(label, tx) {
     if (rpc.Api.isSimulationError(tx.simulation)) {
       const error = brief(tx.simulation.error);
-      this.log.push({ label, rejected: error });
+      this.#note({ label, rejected: error });
       return { ok: false, error };
     }
     const sent = await tx.signAndSend({ force: true });
@@ -204,7 +204,12 @@ class TestnetWorld {
 
   #record(label, { hash, ledger }, rejected) {
     this.#ledger = Math.max(this.#ledger, ledger);
-    this.log.push({ label, hash, ...(rejected && { rejected }) });
+    this.#note({ label, hash, ...(rejected && { rejected }) });
+  }
+
+  #note(step) {
+    this.log.push(step);
+    this.onStep(step);
   }
 
   #options(who) {

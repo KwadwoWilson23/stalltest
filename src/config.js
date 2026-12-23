@@ -1,22 +1,14 @@
-import { readFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-import { MAINNET } from './wasm.js';
-
 const REQUIRED = ['deposit', 'withdraw', 'claim'];
 
-/** Load and validate a config file. Paths in it are relative to the file. */
-export async function loadConfig(path) {
-  let config;
-  try {
-    config = JSON.parse(await readFile(path, 'utf8'));
-  } catch (e) {
-    throw new Error(`Cannot read config ${path}: ${e.message}`);
+/** Validate a config and fill in defaults. `label` names it in error messages. */
+export function parseConfig(config, label = 'config') {
+  if (typeof config?.wasm !== 'string') {
+    throw new Error(`${label}: "wasm" must be a path to a .wasm file or "mainnet:<contract ID or hash>"`);
   }
-  if (typeof config.wasm !== 'string') throw new Error(`${path}: "wasm" must be a path to a .wasm file or "mainnet:<contract ID or hash>"`);
-  for (const name of REQUIRED) requireCall(path, name, config[name]);
-  for (const name of ['init', 'position']) if (config[name]) requireCall(path, name, config[name]);
-  if (config.position && usesPosition(config.position)) throw new Error(`${path}: "position" cannot use "$position"`);
-  if (!config.position && usesPosition(config.claim)) throw new Error(`${path}: "claim" uses "$position", so "position" is required`);
+  for (const name of REQUIRED) requireCall(label, name, config[name]);
+  for (const name of ['init', 'position']) if (config[name]) requireCall(label, name, config[name]);
+  if (config.position && usesPosition(config.position)) throw new Error(`${label}: "position" cannot use "$position"`);
+  if (!config.position && usesPosition(config.claim)) throw new Error(`${label}: "claim" uses "$position", so "position" is required`);
   return {
     name: config.name ?? config.wasm,
     constructorArgs: config.constructorArgs ?? null,
@@ -26,12 +18,12 @@ export async function loadConfig(path) {
     claim: config.claim,
     // What `withdraw` is given to take everything out: shares, or the claim itself.
     position: config.position ?? config.claim,
-    wasm: config.wasm.startsWith(MAINNET) ? config.wasm : resolve(dirname(path), config.wasm),
+    wasm: config.wasm,
   };
 }
 
-function requireCall(path, name, call) {
-  if (typeof call?.fn !== 'string') throw new Error(`${path}: "${name}" needs a "fn" (contract function name)`);
+function requireCall(label, name, call) {
+  if (typeof call?.fn !== 'string') throw new Error(`${label}: "${name}" needs a "fn" (contract function name)`);
 }
 
 /** Whether a call needs the user's position, such as their shares, as input. */

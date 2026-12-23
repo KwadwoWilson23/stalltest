@@ -1,7 +1,7 @@
 /** Run every scenario against both sample vaults and write demo-report.html. */
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { loadConfig } from './config.js';
+import { loadConfig, loadWasm } from './files.js';
 import { toHtml, toText } from './report.js';
 import { run } from './runner.js';
 import { testnet } from './testnet.js';
@@ -13,7 +13,7 @@ console.log('Running both sample vaults on Stellar testnet. This takes a minute 
 const reports = await Promise.all(
   Object.keys(EXPECTED).map(async (vault) => {
     const config = await loadConfig(fileURLToPath(new URL(`../fixtures/${vault}.json`, import.meta.url)));
-    return { vault, name: config.name, report: await run(await testnet(config)) };
+    return { vault, name: config.name, report: await run(await testnet(config, await loadWasm(config.wasm))) };
   }),
 );
 for (const { name, report } of reports) console.log(toText(name, report));

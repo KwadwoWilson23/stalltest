@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
-import { loadConfig } from './config.js';
+import { loadConfig, loadWasm } from './files.js';
 import { toHtml, toText } from './report.js';
 import { run } from './runner.js';
 import { scenarios } from './scenarios.js';
@@ -44,7 +44,7 @@ async function main() {
 
   const config = await loadConfig(positionals[0]);
   console.error(`Testing ${config.name} on Stellar testnet…`);
-  const report = await run(await testnet(config), {
+  const report = await run(await testnet(config, await loadWasm(config.wasm)), {
     only,
     onDone: (r) => console.error(`  ${r.id}: ${r.status}`),
   });
