@@ -33,6 +33,8 @@ npm run demo
 
 The demo takes a minute or two. It runs every scenario against two sample vaults and writes `demo-report.html`, which links every transaction. Expect `fragile-vault` to FAIL three scenarios and `resilient-vault` to PASS all seven.
 
+To run the website yourself: `cd web && npm ci && npm run dev`, after the `npm ci` above.
+
 Offline tests: `npm test`. Contract tests: `cargo test`.
 
 ## Evidence on testnet
@@ -115,7 +117,8 @@ Each scenario gets its own asset, users and contract instance, so scenarios run 
 - [src/scenarios.js](src/scenarios.js): the scenarios, with no Stellar code in them
 - [src/testnet.js](src/testnet.js): carries them out on testnet
 - [test/fake-world.js](test/fake-world.js): an in-memory version with switchable bugs, used to prove that each scenario catches the mistake it is meant to catch
-- [src/wasm.js](src/wasm.js): loads code from disk or mainnet
+- [src/files.js](src/files.js) and [src/wasm.js](src/wasm.js): load code from disk or mainnet
+- [web/](web): the website. It runs the same `src/` engine in the browser, and [web/observe.js](web/observe.js) reads the ledger after every action so the coins show real balances. The opening replays a real run saved by `npm run record`
 - [contracts/](contracts): the two sample vaults. The prebuilt files in `fixtures/` come from `stellar contract build` (Stellar CLI 30.0.1, Rust 1.100.1)
 
 ## Limits
