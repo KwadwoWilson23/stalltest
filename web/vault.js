@@ -35,12 +35,13 @@ export class Vault {
     this.coinLayer = this.svg.appendChild(el('g'));
     this.holds = this.#marker('Holds', 'start', 14, 104);
     this.owes = this.#marker('Owes', 'end', 326, 236);
+    this.gap = this.owes.group.appendChild(el('text', { class: 'gap', x: 326, y: 23, 'text-anchor': 'end' }));
     this.reset();
   }
 
   #drawRack() {
     const rack = el('g', { class: 'rack' });
-    rack.append(el('rect', { x: 98, y: 14, width: 144, height: 446, rx: 10 }));
+    rack.append(el('rect', { class: 'tube', x: 98, y: 14, width: 144, height: 446, rx: 12 }));
     for (let i = 5; i <= 30; i += 5) {
       const y = STACK.y - i * STACK.step;
       rack.append(el('line', { x1: 98, x2: i % 10 ? 106 : 112, y1: y, y2: y }), el('line', { x1: 242, x2: i % 10 ? 234 : 228, y1: y, y2: y }));
@@ -90,9 +91,10 @@ export class Vault {
     const g = el('g', { class: `coin ${who}` });
     g.append(
       el('path', { class: 'side', d: 'M-58 -11V0C-58 9 -32 16 0 16S58 9 58 0V-11Z' }),
-      el('path', { class: 'ridges', d: 'M-48 3V11M-36 7V14M-22 10V16M-7 11V17M8 11V17M23 10V16M37 7V14M49 3V10' }),
+      el('path', { class: 'ridges', d: 'M-57.7 -7.9V0.6M-56.0 -5.4V3.1M-52.8 -2.9V5.6M-48.2 -0.6V7.9M-42.3 1.4V9.9M-35.3 3.2V11.7M-27.3 4.6V13.1M-18.6 5.7V14.2M-9.4 6.3V14.8M0.0 6.5V15.0M9.4 6.3V14.8M18.6 5.7V14.2M27.3 4.6V13.1M35.3 3.2V11.7M42.3 1.4V9.9M48.2 -0.6V7.9M52.8 -2.9V5.6M56.0 -5.4V3.1M57.7 -7.9V0.6' }),
       el('ellipse', { class: 'face', cy: -11, rx: 58, ry: 15 }),
-      el('ellipse', { class: 'rim', cy: -11, rx: 45, ry: 10.5 }),
+      el('ellipse', { class: 'edge', cy: -11, rx: 57.2, ry: 14.4 }),
+      el('ellipse', { class: 'rim', cy: -11, rx: 47, ry: 11.2 }),
     );
     return g;
   }
@@ -169,14 +171,15 @@ export class Vault {
     for (const place of PLACES) this.totals[place].textContent = show(this.#paid[place]);
   }
 
-  /** Outline, in someone's tray, the coins they were promised and never got. */
+  /** Outline, in someone's tray, the stack they were promised and never got. */
   #refuse(who, claim) {
     const { x, y, step, scale } = tray(PLACES.indexOf(who));
-    for (let i = 0; i < coins(claim); i++) {
-      const ghost = el('ellipse', { class: 'ghost refused', cx: x, cy: y - i * step - 11 * scale, rx: 57 * scale, ry: 14 * scale });
-      ghost.style.animationDelay = `${i * 40}ms`;
-      this.ghostLayer.append(ghost);
-    }
+    const top = y - (coins(claim) - 1) * step - 11 * scale;
+    const [rx, ry] = [57 * scale, 15 * scale];
+    this.ghostLayer.append(
+      el('ellipse', { class: 'ghost refused', cx: x, cy: top, rx, ry }),
+      el('path', { class: 'ghost refused', d: `M${x - rx} ${top}V${y}A${rx} ${ry} 0 0 0 ${x + rx} ${y}V${top}` }),
+    );
   }
 
   #label(held, owed) {
@@ -187,6 +190,7 @@ export class Vault {
     }
     const missing = Math.max(0, coins(owed) - coins(held));
     this.svg.classList.toggle('short', missing > 0);
+    if (missing) this.gap.textContent = `${show(owed - held)} short`;
     this.ghostLayer.replaceChildren();
     for (let i = 0; i < missing; i++) {
       const y = STACK.y - (coins(held) + i) * STACK.step;

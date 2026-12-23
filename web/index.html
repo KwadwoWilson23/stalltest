@@ -7,7 +7,7 @@
 <meta name="description" content="Stall Test plays a hostile asset issuer on Stellar testnet and checks whether your contract's users can still get their fair share out.">
 <meta property="og:title" content="Stall Test">
 <meta property="og:description" content="Carol deposits 100. One of these vaults pays her back nothing.">
-<meta name="theme-color" content="#bcdcf3">
+<meta name="theme-color" content="#e8ebea">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./style.css">
 </head>
@@ -23,20 +23,21 @@
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section>
     <div class="pitch">
       <h1><span class="carol">Carol</span> puts in 100. One of these vaults pays her back nothing.</h1>
       <p>On Stellar, the company behind a token can take it back, even out of a smart contract. Stall Test does that to your contract on testnet, before an issuer does it for real.</p>
     </div>
 
-    <div class="rig" id="rig">
-      <figure class="vault" id="fragile"><figcaption><b>Fragile vault</b> remembers what you deposited</figcaption></figure>
-      <figure class="vault" id="resilient"><figcaption><b>Resilient vault</b> remembers your share</figcaption></figure>
+    <div class="stage">
+      <figure class="vault" id="fragile"><figcaption><b>Fragile vault</b>Remembers what you deposited</figcaption></figure>
+      <figure class="vault" id="resilient"><figcaption><b>Resilient vault</b>Remembers your share</figcaption></figure>
       <div class="controls">
+        <ol class="steps" id="steps"></ol>
         <p id="caption" aria-live="polite"></p>
         <div class="buttons">
           <button class="push" id="next"></button>
-          <button class="plain" id="live">Run this live on testnet</button>
+          <button class="push quiet" id="live">Run it live</button>
         </div>
         <p class="source" id="source"></p>
       </div>
@@ -48,6 +49,7 @@
       <h2>Test a contract from this page</h2>
       <p>Pick one and press run. Your browser creates throwaway accounts, deploys the contract to Stellar testnet and acts as the issuer in seven scenarios at once. No wallet, and nothing to install.</p>
     </header>
+    <div class="desk">
     <form id="bench-form">
       <fieldset class="picker">
         <legend>Contract</legend>
@@ -71,6 +73,7 @@
       </div>
     </form>
     <ol class="runs" id="runs"></ol>
+    </div>
   </section>
 
   <section class="results" id="results">
@@ -107,9 +110,17 @@ node src/cli.js my-vault.json --html report.html</code></pre>
 </footer>
 
 <svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="steel-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9b8c4"/><stop offset="1" stop-color="#7f909e"/></linearGradient>
+    <linearGradient id="steel-side"><stop stop-color="#4d5a66"/><stop offset=".3" stop-color="#7f909e"/><stop offset=".42" stop-color="#a9b8c4"/><stop offset=".6" stop-color="#7f909e"/><stop offset="1" stop-color="#4d5a66"/></linearGradient>
+    <linearGradient id="brass-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d3bd8b"/><stop offset="1" stop-color="#ae935a"/></linearGradient>
+    <linearGradient id="brass-side"><stop stop-color="#6f5b31"/><stop offset=".3" stop-color="#ae935a"/><stop offset=".42" stop-color="#d3bd8b"/><stop offset=".6" stop-color="#ae935a"/><stop offset="1" stop-color="#6f5b31"/></linearGradient>
+    <linearGradient id="copper-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cf8f74"/><stop offset="1" stop-color="#a9634a"/></linearGradient>
+    <linearGradient id="copper-side"><stop stop-color="#693727"/><stop offset=".3" stop-color="#a9634a"/><stop offset=".42" stop-color="#cf8f74"/><stop offset=".6" stop-color="#a9634a"/><stop offset="1" stop-color="#693727"/></linearGradient>
+  </defs>
   <symbol id="mark" viewBox="0 0 32 32">
-    <g fill="none" stroke="#0f1b2d" stroke-width="2.5"><ellipse cx="16" cy="8" rx="12" ry="4.5" stroke-dasharray="4.2 3.4"/></g>
-    <path d="M4 16v7c0 2.6 5.4 4.8 12 4.8S28 25.6 28 23v-7z" fill="#0f1b2d"/><ellipse cx="16" cy="16" rx="12" ry="4.8" fill="#ff5647"/>
+    <g fill="none" stroke="#1a1e20" stroke-width="2.5"><ellipse cx="16" cy="8" rx="12" ry="4.5" stroke-dasharray="4.2 3.4"/></g>
+    <path d="M4 16v7c0 2.6 5.4 4.8 12 4.8S28 25.6 28 23v-7z" fill="#1a1e20"/><ellipse cx="16" cy="16" rx="12" ry="4.8" fill="#b3694f"/>
   </symbol>
 </svg>
 <script type="module" src="./main.js"></script>
