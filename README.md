@@ -2,6 +2,8 @@
 
 **Freeze it, claw it back, see what breaks.**
 
+**Try it: [stalltest.vercel.app](https://stalltest.vercel.app)** runs the same tests on Stellar testnet from your browser. No wallet, nothing to install.
+
 Many assets on Stellar let their issuer freeze a balance or take it back, including a balance held by a smart contract. Stall Test deploys your contract to testnet, plays the part of that issuer, and reports whether your users could still get their fair share out.
 
 **Who it is for:** teams building vaults, lending pools, escrows or other contracts that hold stablecoins or tokenized funds, and the auditors who review them.
