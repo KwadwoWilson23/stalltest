@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { loadWasm, wasmHash } from '../src/wasm.js';
+import { loadWasm } from '../src/files.js';
+import { wasmHash } from '../src/wasm.js';
 
 test('hashes code the way Stellar does', () => {
   assert.equal(wasmHash(Buffer.from('')), 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');

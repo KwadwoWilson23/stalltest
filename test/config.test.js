@@ -3,7 +3,8 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { fill, loadConfig } from '../src/config.js';
+import { fill } from '../src/config.js';
+import { loadConfig } from '../src/files.js';
 import { toHtml } from '../src/report.js';
 
 const call = { fn: 'f' };
